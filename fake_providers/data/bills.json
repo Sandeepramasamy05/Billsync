@@ -1,0 +1,82 @@
+{
+  "tneb": {
+    "TN123456789": {
+      "amount": 1240,
+      "due_date": "2026-04-25",
+      "units": 310,
+      "name": "Sandeep R",
+      "consumer_no": "TN123456789",
+      "address": "123 Anna Nagar, Chennai"
+    },
+    "TN987654321": {
+      "amount": 890,
+      "due_date": "2026-04-20",
+      "units": 220,
+      "name": "Priya S",
+      "consumer_no": "TN987654321",
+      "address": "456 T Nagar, Chennai"
+    },
+    "TN111222333": {
+      "amount": 1540,
+      "due_date": "2026-04-28",
+      "units": 385,
+      "name": "Kumar M",
+      "consumer_no": "TN111222333",
+      "address": "789 Adyar, Chennai"
+    }
+  },
+  "twad": {
+    "WB123456789": {
+      "amount": 560,
+      "due_date": "2026-04-20",
+      "units": 28,
+      "name": "Sandeep R",
+      "consumer_no": "WB123456789",
+      "address": "123 Anna Nagar, Chennai"
+    },
+    "WB987654321": {
+      "amount": 340,
+      "due_date": "2026-04-18",
+      "units": 17,
+      "name": "Priya S",
+      "consumer_no": "WB987654321",
+      "address": "456 T Nagar, Chennai"
+    }
+  },
+  "airtel": {
+    "AIR123456789": {
+      "amount": 999,
+      "due_date": "2026-04-18",
+      "plan": "300 Mbps Unlimited",
+      "name": "Sandeep R",
+      "account_no": "AIR123456789",
+      "address": "123 Anna Nagar, Chennai"
+    },
+    "AIR987654321": {
+      "amount": 799,
+      "due_date": "2026-04-22",
+      "plan": "150 Mbps Unlimited",
+      "name": "Priya S",
+      "account_no": "AIR987654321",
+      "address": "456 T Nagar, Chennai"
+    }
+  },
+  "lic": {
+    "LIC123456789": {
+      "amount": 1540,
+      "due_date": "2026-04-30",
+      "policy": "LIC Jeevan Anand",
+      "name": "Sandeep R",
+      "policy_no": "LIC123456789",
+      "address": "123 Anna Nagar, Chennai"
+    },
+    "LIC987654321": {
+      "amount": 2100,
+      "due_date": "2026-04-25",
+      "policy": "LIC Tech Term",
+      "name": "Priya S",
+      "policy_no": "LIC987654321",
+      "address": "456 T Nagar, Chennai"
+    }
+  }
+}

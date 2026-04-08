@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TNEB - Bill Details</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f0f4f8; }
+        .header { background: #1a3c6e; color: white; padding: 15px 20px; display: flex; align-items: center; gap: 15px; }
+        .header h1 { font-size: 20px; }
+        .container { max-width: 600px; margin: 40px auto; padding: 0 20px; }
+        .card { background: white; border-radius: 8px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .card h2 { color: #1a3c6e; margin-bottom: 20px; border-bottom: 2px solid #1a3c6e; padding-bottom: 10px; }
+        .info-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+        .info-row:last-child { border-bottom: none; }
+        .label { color: #666; font-size: 13px; }
+        .value { font-weight: bold; font-size: 13px; color: #333; }
+        .amount-card { background: #1a3c6e; color: white; border-radius: 8px; padding: 25px; text-align: center; margin-bottom: 20px; }
+        .amount-label { font-size: 14px; opacity: 0.8; margin-bottom: 8px; }
+        .amount-value { font-size: 42px; font-weight: bold; }
+        .due-date { font-size: 14px; margin-top: 8px; opacity: 0.9; }
+        .btn-pay { width: 100%; padding: 15px; background: #28a745; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+        .btn-logout { width: 100%; padding: 10px; background: #dc3545; color: white; border: none; border-radius: 5px; font-size: 14px; cursor: pointer; margin-top: 10px; }
+        .status-badge { background: #fff3cd; color: #856404; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div style="font-size:30px">⚡</div>
+        <div>
+            <h1>Tamil Nadu Electricity Board</h1>
+            <p style="font-size:12px;opacity:0.8">Online Consumer Services Portal</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="amount-card">
+            <div class="amount-label">Current Bill Amount</div>
+            <div class="amount-value" id="bill_amount">₹{{ bill.amount }}</div>
+            <div class="due-date" id="due_date">Due Date: {{ bill.due_date }}</div>
+            <div style="margin-top:10px">
+                <span class="status-badge">PAYMENT DUE</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Consumer Details</h2>
+            <div class="info-row">
+                <span class="label">Consumer Name</span>
+                <span class="value" id="consumer_name">{{ bill.name }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Consumer Number</span>
+                <span class="value" id="consumer_no">{{ bill.consumer_no }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Address</span>
+                <span class="value">{{ bill.address }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Units Consumed</span>
+                <span class="value" id="units">{{ bill.units }} kWh</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Bill Month</span>
+                <span class="value">March - April 2026</span>
+            </div>
+        </div>
+
+        <button class="btn-pay" onclick="alert('Pay via BillSync!')">
+            Pay Now ₹{{ bill.amount }}
+        </button>
+        <form action="/tneb/logout" method="GET">
+            <button class="btn-logout" type="submit">Logout</button>
+        </form>
+    </div>
+</body>
+</html>

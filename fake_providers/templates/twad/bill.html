@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TWAD - Bill Details</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #e8f4fd; }
+        .header { background: #0077b6; color: white; padding: 15px 20px; display: flex; align-items: center; gap: 15px; }
+        .container { max-width: 600px; margin: 40px auto; padding: 0 20px; }
+        .card { background: white; border-radius: 8px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .card h2 { color: #0077b6; margin-bottom: 20px; border-bottom: 2px solid #0077b6; padding-bottom: 10px; }
+        .info-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+        .label { color: #666; font-size: 13px; }
+        .value { font-weight: bold; font-size: 13px; }
+        .amount-card { background: #0077b6; color: white; border-radius: 8px; padding: 25px; text-align: center; margin-bottom: 20px; }
+        .amount-value { font-size: 42px; font-weight: bold; }
+        .btn-pay { width: 100%; padding: 15px; background: #28a745; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+        .btn-logout { width: 100%; padding: 10px; background: #dc3545; color: white; border: none; border-radius: 5px; font-size: 14px; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div style="font-size:30px">💧</div>
+        <div>
+            <h1>Tamil Nadu Water Supply Board</h1>
+            <p style="font-size:12px;opacity:0.8">Consumer Services Portal</p>
+        </div>
+    </div>
+    <div class="container">
+        <div class="amount-card">
+            <div style="font-size:14px;opacity:0.8;margin-bottom:8px">Current Bill Amount</div>
+            <div class="amount-value" id="bill_amount">₹{{ bill.amount }}</div>
+            <div style="font-size:14px;margin-top:8px" id="due_date">Due Date: {{ bill.due_date }}</div>
+        </div>
+        <div class="card">
+            <h2>Consumer Details</h2>
+            <div class="info-row">
+                <span class="label">Consumer Name</span>
+                <span class="value" id="consumer_name">{{ bill.name }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Consumer Number</span>
+                <span class="value" id="consumer_no">{{ bill.consumer_no }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Address</span>
+                <span class="value">{{ bill.address }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Units Consumed</span>
+                <span class="value" id="units">{{ bill.units }} KL</span>
+            </div>
+        </div>
+        <button class="btn-pay">Pay Now ₹{{ bill.amount }}</button>
+        <form action="/twad/logout" method="GET">
+            <button class="btn-logout">Logout</button>
+        </form>
+    </div>
+</body>
+</html>
